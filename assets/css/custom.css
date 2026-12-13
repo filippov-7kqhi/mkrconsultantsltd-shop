@@ -1,0 +1,231 @@
+/* MKR CONSULTANTS LTD - supplementary styles (plain CSS, used with Tailwind CDN) */
+
+:root {
+  --teal: #1f4e5f;
+  --teal-dark: #163a47;
+  --gold: #c8963e;
+  --gold-deep: #8a6420;
+  --ink: #1a1d21;
+  --cream: #f6f4ef;
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  background: var(--ink);
+  color: var(--cream);
+  font-weight: 600;
+  transition: top 0.15s ease;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Visible focus states */
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 0.375rem;
+}
+#main:focus {
+  outline: none;
+}
+
+/* Hero background */
+.hero-bg {
+  background-color: var(--teal);
+  background-image:
+    radial-gradient(circle at 85% 15%, rgba(200, 150, 62, 0.18), transparent 45%),
+    radial-gradient(rgba(246, 244, 239, 0.07) 1px, transparent 1px),
+    linear-gradient(135deg, #1f4e5f 0%, #163a47 100%);
+  background-size: auto, 22px 22px, auto;
+}
+
+/* Section labels */
+.eyebrow {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+
+/* Navigation links */
+.nav-link {
+  color: var(--ink);
+  padding: 0.25rem 0;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.nav-link:hover {
+  color: var(--teal);
+  border-color: var(--gold);
+}
+.mobile-link {
+  display: block;
+  padding: 0.75rem 0.75rem;
+  border-radius: 0.5rem;
+  color: var(--ink);
+}
+.mobile-link:hover {
+  background: rgba(31, 78, 95, 0.08);
+  color: var(--teal);
+}
+.footer-link {
+  color: rgba(246, 244, 239, 0.85);
+  text-decoration: underline;
+  text-decoration-color: rgba(200, 150, 62, 0.6);
+  text-underline-offset: 4px;
+}
+.footer-link:hover {
+  color: #fff;
+  text-decoration-color: var(--gold);
+}
+
+/* Cards */
+.card {
+  border: 1px solid rgba(26, 29, 33, 0.1);
+  border-radius: 1rem;
+  background: var(--cream);
+  padding: 1.75rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px -14px rgba(31, 78, 95, 0.35);
+}
+.icon-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 0.875rem;
+  background: var(--teal);
+  color: var(--gold);
+}
+
+/* Key facts */
+.fact {
+  border-left: 3px solid var(--gold);
+  background: #fff;
+  border-radius: 0 0.75rem 0.75rem 0;
+  padding: 1.25rem 1.5rem;
+  box-shadow: 0 1px 2px rgba(26, 29, 33, 0.06);
+}
+.fact-label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #4b5157;
+}
+.fact-value {
+  margin-top: 0.375rem;
+  font-family: "Libre Baskerville", Georgia, serif;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--teal);
+}
+
+/* Modals */
+.modal {
+  width: min(44rem, calc(100% - 2rem));
+  max-height: calc(100vh - 2rem);
+  margin: auto;
+  border: 0;
+  border-radius: 1rem;
+  padding: 0;
+  background: var(--cream);
+  color: var(--ink);
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.45);
+}
+.modal::backdrop {
+  background: rgba(26, 29, 33, 0.65);
+}
+.modal-inner {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 2rem);
+}
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid rgba(26, 29, 33, 0.1);
+}
+.modal-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.5rem;
+  color: var(--teal);
+}
+.modal-close:hover {
+  background: rgba(31, 78, 95, 0.1);
+}
+.modal-body {
+  overflow-y: auto;
+  padding: 1.25rem 1.5rem 1.75rem;
+  line-height: 1.65;
+}
+.modal-body h3 {
+  margin-top: 1.5rem;
+  margin-bottom: 0.375rem;
+  font-family: "Libre Baskerville", Georgia, serif;
+  font-weight: 700;
+  font-size: 1.0625rem;
+  color: var(--teal);
+}
+.modal-body p + p {
+  margin-top: 0.75rem;
+}
+.modal-body ul {
+  margin: 0.5rem 0 0.75rem 1.25rem;
+  list-style: disc;
+}
+.modal-body li + li {
+  margin-top: 0.375rem;
+}
+.modal-body a {
+  color: var(--teal);
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-underline-offset: 3px;
+}
+
+@media (min-width: 640px) {
+  .modal-head,
+  .modal-body {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .card:hover {
+    transform: none;
+  }
+}
